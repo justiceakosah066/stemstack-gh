@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEMSTACK GH | Day & Night Demo</title>
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--text:#0a1925;--sub:#666;--border:#ddd;--header:#0a1925;--hero1:#0a1925;--hero2:#1a5c3a;--hero3:#d4af37}
+[data-theme="dark"]{--bg:#0a121c;--card:#1a2a3a;--text:#fff;--sub:#bbb;--border:#333;--header:#000;--hero1:#02060a;--hero2:#0a2a1a;--hero3:#1a3a2a}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;transition:background .3s,color .3s}
+body{background:var(--bg);color:var(--text)}
+header{background:var(--header);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header img{height:48px;background:#fff;padding:4px;border-radius:8px}
+header button{color:#fff;background:none;border:none;cursor:pointer;margin-left:12px;font-weight:bold}
+.toggle{background:#d4af37!important;color:#000!important;padding:10px 18px;border-radius:30px;font-weight:bold}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2),var(--hero3));color:#fff;padding:50px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h1{font-size:44px;line-height:1.1}.hero h1 span{color:#ffd700}
+.hero img{width:240px;background:#fff;padding:10px;border-radius:16px}
+.btn{background:#d4af37;color:#000;padding:13px 24px;border-radius:30px;border:none;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-green{background:#25D366;color:#fff;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block}
+.card{background:var(--card);border:2px solid #d4af37;border-radius:16px;padding:22px;cursor:pointer}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card);color:var(--text)}
+.section{padding:35px 20px;max-width:1100px;margin:auto}
+.hidden{display:none}.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:15px;z-index:20}
+.modal .card{max-width:440px;width:100%;max-height:92vh;overflow:auto;cursor:default}
+.alert{background:#ffebee;border:1px solid #ef5350;border-radius:12px;padding:15px;margin:15px 0;color:#000}
+.tab{padding:9px 16px;border-radius:20px;border:1px solid #0a1925;cursor:pointer;background:#fff;color:#000}
+.tab.active{background:#0a1925;color:#fff}
+.otp-box{background:#fff8e1;border:1px dashed #d4af37;padding:12px;border-radius:10px;text-align:center;color:#000}
+</style>
+</head>
+<body>
+
+<header>
+<div style="display:flex;align-items:center;gap:10px"><img src="logo.png"><b style="color:#d4af37">STEMSTACK GH</b></div>
+<div>
+<button onclick="toggleTheme()" class="toggle" id="themeBtn">🌙 Night Mode</button>
+<button id="loginBtn" onclick="openAuth()">Login / Sign Up</button>
+<button id="dashBtn" class="hidden" onclick="showDashboard()">My Dashboard</button>
+<button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+</div>
+</header>
+
+<div id="homePage">
+<div class="hero"><div style="flex:1;min-width:280px"><h1>Complex Tech,<br><span>Made Simple.</span></h1><p style="margin:15px 0">Trusted IT & Computer Engineering in Ghana.<br>Websites • Software • Databases • Networking • IoT<br><small>☀️ Day / 🌙 Night - Click top button to switch</small></p><button class="btn" onclick="openAuth()">Login / Sign Up →</button> <a class="btn-green" href="https://wa.me/233504650742">WhatsApp: 0504650742</a></div><img src="logo.png"></div>
+<div class="section"><h2>Our Services - Click Any Card To Request</h2><p style="color:var(--sub);margin:10px 0">Click a card, login, and your project request is ready.</p><br><div class="grid">
+<div class="card" onclick="requestService('Web Development')"><h3>🌐 Web Development</h3><p style="color:var(--sub)">Responsive websites, e-commerce, portals.</p><p><b>Click to Request →</b></p></div>
+<div class="card" onclick="requestService('Custom Software')"><h3>💻 Custom Software</h3><p style="color:var(--sub)">Business systems, automation, apps.</p><p><b>Click to Request →</b></p></div>
+<div class="card" onclick="requestService('Database Management')"><h3>🗄️ Database Management</h3><p style="color:var(--sub)">Clean, secure, well-organized data.</p><p><b>Click to Request →</b></p></div>
+<div class="card" onclick="requestService('IT Support')"><h3>🛠️ IT Support</h3><p style="color:var(--sub)">Setup, maintenance, troubleshooting.</p><p><b>Click to Request →</b></p></div>
+<div class="card" onclick="requestService('Networking')"><h3>📡 Networking</h3><p style="color:var(--sub)">Office & home networks, secured.</p><p><b>Click to Request →</b></p></div>
+<div class="card" onclick="requestService('Electronics & IoT')"><h3>🔌 Electronics & IoT</h3><p style="color:var(--sub)">Embedded systems, smart devices.</p><p><b>Click to Request →</b></p></div>
+</div></div>
+</div>
+
+<div id="dashboardPage" class="section hidden">
+<h2 id="welcomeText"></h2><p id="roleText" style="color:var(--sub)"></p>
+<div id="adminView" class="hidden"><div id="adminAlertBox" class="alert hidden"><b>🔔 NEW CLIENT ALERT</b><div id="adminAlertText"></div><button class="btn" onclick="clearAlerts()">Mark as Seen</button></div><div class="card" style="cursor:default"><h3>Admin - All Users</h3><div id="usersList"></div><br><h3>All Projects</h3><div id="allProjectsList"></div></div></div>
+<div id="clientView" class="hidden"><div class="card" style="cursor:default"><h3>Request Project</h3><select id="projService"><option>Web Development</option><option>Custom Software</option><option>Database Management</option><option>IT Support</option><option>Networking</option><option>Electronics & IoT</option></select><textarea id="projDesc" placeholder="Describe your project..."></textarea><button class="btn" onclick="submitProject()">Submit Request</button></div><br><div class="card" style="cursor:default"><h3>My Projects</h3><div id="myProjectsList"></div></div></div>
+</div>
+
+<div id="authModal" class="modal hidden"><div class="card">
+<h2>Login / Sign Up - Firebase OTP Demo</h2><p style="color:var(--sub);font-size:14px">Email OR Phone / WhatsApp OTP</p>
+<label>Full Name</label><input id="authName" placeholder="Ama Mensah">
+<div style="display:flex;gap:8px;margin:8px 0"><button class="tab active" onclick="setMethod('email',this)">Email</button><button class="tab" onclick="setMethod('phone',this)">Phone / WhatsApp</button><button class="tab" onclick="fillAdmin()">Admin Demo</button></div>
+<div id="emailField"><input id="authEmail" placeholder="you@gmail.com"></div>
+<div id="phoneField" class="hidden"><input id="authPhone" placeholder="0504650742"></div>
+<button class="btn" style="width:100%" onclick="sendOTP()">Send OTP Code</button>
+<div id="otpSection" class="hidden"><div class="otp-box">DEMO OTP: <b id="demoOTP" style="font-size:22px">------</b><br><small>In real Firebase version, this comes via SMS</small></div><input id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6"><button class="btn" style="width:100%;background:#0a1925;color:#fff" onclick="verifyOTP()">Verify OTP & Login</button></div>
+<button onclick="closeAuth()" style="width:100%;margin-top:10px;padding:10px;background:#eee;border:none;border-radius:10px;cursor:pointer">Close</button>
+</div></div>
+
+<script>
+// DAY / NIGHT
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme', isDark?'light':'dark');
+  document.getElementById('themeBtn').innerText= isDark?'🌙 Night Mode':'☀️ Day Mode';
+  localStorage.setItem('stem_theme', isDark?'light':'dark');
+}
+if(localStorage.getItem('stem_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeBtn').innerText='☀️ Day Mode';}
+
+// DEMO AUTH + DATA
+let users=JSON.parse(localStorage.getItem('stem_users')||'[]');
+if(!users.find(u=>u.email==='admin@stemstackgh.com')){users.push({name:'STEMSTACK Admin',email:'admin@stemstackgh.com',phone:'233504650742',role:'admin'});localStorage.setItem('stem_users',JSON.stringify(users));}
+let projects=JSON.parse(localStorage.getItem('stem_projects')||'[]');
+let alerts=JSON.parse(localStorage.getItem('stem_alerts')||'[]');
+let currentUser=JSON.parse(localStorage.getItem('stem_current')||'null');
+let method='email', currentOTP='', pendingUser=null, selectedService='Web Development';
+function save(){localStorage.setItem('stem_users',JSON.stringify(users));localStorage.setItem('stem_projects',JSON.stringify(projects));localStorage.setItem('stem_alerts',JSON.stringify(alerts));localStorage.setItem('stem_current',JSON.stringify(currentUser));}
+function openAuth(){document.getElementById('authModal').classList.remove('hidden')}
+function closeAuth(){document.getElementById('authModal').classList.add('hidden')}
+function showHome(){document.getElementById('homePage').classList.remove('hidden');document.getElementById('dashboardPage').classList.add('hidden')}
+function showDashboard(){document.getElementById('homePage').classList.add('hidden');document.getElementById('dashboardPage').classList.remove('hidden');renderDashboard();}
+function setMethod(m,btn){method=m;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById('emailField').classList.toggle('hidden',m!=='email');document.getElementById('phoneField').classList.toggle('hidden',m!=='phone');}
+function fillAdmin(){document.getElementById('authName').value='STEMSTACK Admin';document.getElementById('authEmail').value='admin@stemstackgh.com';setMethod('email',document.querySelectorAll('.tab')[0]);alert('Admin demo filled. Click Send OTP.');}
+function requestService(s){selectedService=s;document.getElementById('projService')&&(document.getElementById('projService').value=s);if(!currentUser){openAuth();alert('You clicked '+s+'. Please login first to request it.');}else{showDashboard();alert('Ready to request: '+s);}}
+function sendOTP(){
+  const name=document.getElementById('authName').value.trim();
+  const email=document.getElementById('authEmail').value.trim().toLowerCase();
+  const phone=document.getElementById('authPhone').value.trim();
+  if(!name) return alert('Enter your name');
+  if(method==='email'&&!email.includes('@')) return alert('Enter valid email');
+  if(method==='phone'&&phone.length<10) return alert('Enter valid phone e.g. 0504650742');
+  currentOTP=Math.floor(100000+Math.random()*900000).toString();
+  pendingUser={name,email:method==='email'?email:'',phone:method==='phone'?phone:'',role:email==='admin@stemstackgh.com'?'admin':'client',method};
+  document.getElementById('demoOTP').innerText=currentOTP;
+  document.getElementById('otpSection').classList.remove('hidden');
+  alert('OTP sent! Demo code: '+currentOTP);
+}
+function verifyOTP(){
+  if(document.getElementById('otpInput').value.trim()!==currentOTP) return alert('Wrong OTP. Demo is: '+currentOTP);
+  let existing=users.find(u=>(pendingUser.email&&u.email===pendingUser.email)||(pendingUser.phone&&u.phone===pendingUser.phone));
+  let isNew=false; if(!existing){users.push({...pendingUser});isNew=true;existing=pendingUser;}
+  currentUser={name:existing.name,email:existing.email,phone:existing.phone,role:existing.role}; save(); closeAuth(); updateNav();
+  if(isNew&&currentUser.role==='client'){
+    const msg=`🔔 NEW CLIENT - STEMSTACK GH\nName: ${currentUser.name}\nEmail: ${currentUser.email||'-'}\nPhone: ${currentUser.phone||'-'}\nMethod: ${pendingUser.method} OTP`;
+    alerts.push({text:msg,seen:false}); save();
+    window.open('https://wa.me/233504650742?text='+encodeURIComponent(msg),'_blank');
+    alert('Welcome '+currentUser.name+'! Admin notified on WhatsApp (0504650742)');
+  } else alert('Welcome back, '+currentUser.name);
+  showDashboard();
+}
+function updateNav(){const l=!!currentUser;document.getElementById('loginBtn').classList.toggle('hidden',l);document.getElementById('dashBtn').classList.toggle('hidden',!l);document.getElementById('logoutBtn').classList.toggle('hidden',!l);}
+function logout(){currentUser=null;save();updateNav();showHome();}
+function clearAlerts(){alerts.forEach(a=>a.seen=true);save();renderDashboard();}
+function submitProject(){
+  const s=document.getElementById('projService').value; const d=document.getElementById('projDesc').value.trim(); if(!d) return alert('Describe project');
+  projects.push({id:Date.now(),client:currentUser.email||currentUser.phone,clientName:currentUser.name,service:s,desc:d,status:'Pending',date:new Date().toLocaleDateString()}); save();
+  window.open('https://wa.me/233504650742?text='+encodeURIComponent('New Project: '+s+' - '+d),'_blank');
+  alert('Project sent! Admin notified.'); renderDashboard();
+}
+function changeStatus(id,st){const p=projects.find(p=>p.id===id);if(p){p.status=st;save();renderDashboard();}}
+function renderDashboard(){
+  if(!currentUser) return;
+  document.getElementById('welcomeText').innerText='Welcome, '+currentUser.name;
+  document.getElementById('roleText').innerText='Logged in as: '+currentUser.role.toUpperCase()+' • '+(currentUser.email||'')+' '+(currentUser.phone||'');
+  const isAdmin=currentUser.role==='admin';
+  document.getElementById('adminView').classList.toggle('hidden',!isAdmin);
+  document.getElementById('clientView').classList.toggle('hidden',isAdmin);
+  if(isAdmin){
+    const unseen=alerts.filter(a=>!a.seen);
+    document.getElementById('adminAlertBox').classList.toggle('hidden',unseen.length===0);
+    document.getElementById('adminAlertText').innerHTML=unseen.map(a=>`<div style="margin-top:8px;white-space:pre-line">${a.text}</div>`).join('');
+    document.getElementById('usersList').innerHTML=users.map(u=>`<div>${u.name} - ${u.email||u.phone} - ${u.role}</div>`).join('');
+    document.getElementById('allProjectsList').innerHTML=projects.length?projects.map(p=>`<div style="padding:10px 0;border-bottom:1px solid #eee"><b>${p.service}</b> - ${p.clientName}<br>${p.desc} | ${p.status} <button onclick="changeStatus(${p.id},'In Progress')">In Progress</button> <button onclick="changeStatus(${p.id},'Completed')">Completed</button></div>`).join(''):'No projects yet';
+  } else {
+    const mine=projects.filter(p=>p.client===(currentUser.email||currentUser.phone));
+    document.getElementById('myProjectsList').innerHTML=mine.length?mine.map(p=>`<div><b>${p.service}</b> - ${p.status}<br>${p.desc}</div>`).join(''):'No projects yet';
+  }
+  updateNav();
+}
+updateNav(); if(currentUser) showDashboard();
+</script>
+</body>
+</html>
